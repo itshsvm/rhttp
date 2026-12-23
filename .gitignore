@@ -1,0 +1,5 @@
+/target/
+/rhttp-data/
+/reports/
+.env
+*.log

@@ -1,0 +1,14 @@
+name = "Example API smoke tests"
+
+[[requests]]
+name = "Fetch todo"
+method = "GET"
+url = "https://jsonplaceholder.typicode.com/todos/1"
+
+[[requests.tests]]
+type = "status"
+expected = 200
+
+[[requests.tests]]
+type = "body_contains"
+expected = "title"

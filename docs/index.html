@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="rhttp is a Rust-powered command-line HTTP workbench for requests, API checks, collections, and response reports.">
+  <title>rhttp — HTTP workflows, straight from your terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090b14;--panel:#101421;--panel2:#151b2b;--line:#252d42;--text:#f4f6ff;--muted:#a0aac0;--purple:#9b8cff;--cyan:#61e4dc;--green:#9cf2b4}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#25204b 0,transparent 35%),radial-gradient(ellipse at 5% 35%,#102d3b 0,transparent 30%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font:500 21px "DM Mono",monospace;letter-spacing:-1px}.brand b{color:var(--cyan)}.navlinks{display:flex;gap:26px;color:var(--muted);font-size:13px}.navlinks a:hover{color:white}.navright{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13px;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#8172ee}.primary{background:linear-gradient(110deg,#8c7aff,#6e8fff);border:0;color:#090b14}.hero{padding:92px 0 78px;display:grid;grid-template-columns:1.03fr .97fr;gap:48px;align-items:center}.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--cyan);font:12px "DM Mono",monospace;border:1px solid #61e4dc45;background:#61e4dc0b;padding:7px 11px;border-radius:99px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 14px var(--green)}h1{font-size:clamp(42px,6vw,70px);line-height:1.06;letter-spacing:-3.5px;margin:22px 0 20px}h1 span{background:linear-gradient(100deg,var(--cyan),#a99aff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:17px;color:var(--muted);max-width:560px}.heroactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.micro{font:11px "DM Mono",monospace;color:#7f8aa5;margin-top:19px}
+    .terminal{background:#0b0f19;border:1px solid #343d58;border-radius:16px;box-shadow:0 25px 90px #0009,0 0 50px #8b7aff14;overflow:hidden;transform:perspective(1000px) rotateY(-3deg) rotateX(2deg)}.termbar{height:43px;background:#151b2a;border-bottom:1px solid #ffffff12;display:flex;align-items:center;padding:0 15px;gap:7px}.traffic{width:9px;height:9px;border-radius:50%;background:#ff6d79}.traffic:nth-child(2){background:#ffc56b}.traffic:nth-child(3){background:#70dba0}.termname{margin-left:auto;color:#77829b;font:11px "DM Mono",monospace}.termcontent{padding:23px 22px 25px;font:12px/2 "DM Mono",monospace;color:#c9d2e8;overflow:auto}.prompt{color:var(--cyan)}.cmd{color:#f6f7ff}.comment{color:#75819c}.ok{color:var(--green)}.purple{color:#b8aaff}.response{margin:12px 0;padding:12px 14px;background:#111827;border:1px solid #26334a;border-radius:8px;color:#b9c7dd}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}.stat{padding:16px;border:1px solid #ffffff13;border-radius:12px;background:#ffffff06}.stat strong{display:block;font:20px "DM Mono",monospace;color:var(--cyan)}.stat small{color:var(--muted);font-size:11px}
+    section{padding:76px 0}.sectionhead{max-width:650px;margin-bottom:32px}.kicker{font:11px "DM Mono",monospace;color:var(--purple);text-transform:uppercase;letter-spacing:2px}.sectionhead h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.7px;line-height:1.15;margin:12px 0}.sectionhead p{color:var(--muted);margin:0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:23px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#141a29,#0e1220);min-height:185px}.ico{width:37px;height:37px;border-radius:10px;background:#9b8cff1a;color:#b9adff;display:grid;place-items:center;font-size:18px;margin-bottom:17px}.feature h3{font-size:15px;margin:0 0 7px}.feature p{font-size:12px;color:var(--muted);margin:0}.showcase{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}.showcase p{color:var(--muted)}.code{background:#080c15;border:1px solid var(--line);border-radius:13px;padding:22px;overflow:auto;font:12px/1.9 "DM Mono",monospace;color:#cbd4e8}.code .c{color:#73819d}.code .g{color:var(--green)}.code .p{color:#b7a7ff}.code .y{color:#f4d58a}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{border:1px solid var(--line);background:#111725;border-radius:13px;padding:20px}.num{font:12px "DM Mono",monospace;color:var(--cyan)}.step h3{font-size:15px;margin:10px 0 5px}.step p{font-size:12px;color:var(--muted);margin:0}.step code{font:11px "DM Mono",monospace;color:#d0c7ff}
+    .cta{padding:42px;border-radius:18px;border:1px solid #8172ee55;background:radial-gradient(ellipse at 100% 0%,#5543a633,transparent 50%),linear-gradient(120deg,#171a31,#101522);display:flex;justify-content:space-between;align-items:center;gap:20px}.cta h2{font-size:29px;letter-spacing:-1px;margin:0 0 7px}.cta p{color:var(--muted);margin:0;font-size:13px}.footer{padding:32px 0 42px;border-top:1px solid #ffffff12;color:#7f8aa5;font-size:12px;display:flex;justify-content:space-between;gap:20px}.footer b{font:14px "DM Mono",monospace;color:#dce2f3}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding:65px 0}.terminal{transform:none}.features{grid-template-columns:repeat(2,1fr)}.showcase{grid-template-columns:1fr}.navlinks{display:none}.steps{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}h1{letter-spacing:-2px}.features{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:16px}.termcontent{font-size:10px;padding:16px}.cta{padding:25px}.footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#"><b>›</b> rhttp<span style="color:var(--cyan)">_</span></a>
+    <nav class="navlinks"><a href="#features">Features</a><a href="#workflow">Workflow</a><a href="#start">Quick start</a></nav>
+    <div class="navright"><a class="btn" href="https://github.com/itshsvm/rhttp" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> RUST-POWERED HTTP WORKBENCH</div>
+        <h1>API workflows.<br><span>Without leaving</span><br>your terminal.</h1>
+        <p class="lead">Meet <strong>rhttp</strong> — a lightweight command-line HTTP client and API testing toolkit. Send requests, run reusable collections, assert responses, and keep a history of your work.</p>
+        <div class="heroactions">
+          <a class="btn primary" href="#start">Get started <span>→</span></a>
+          <a class="btn" href="https://github.com/itshsvm/rhttp" target="_blank" rel="noreferrer">Explore the source ↗</a>
+        </div>
+        <div class="micro">OPEN SOURCE · BUILT WITH RUST · MIT LICENSE</div>
+        <div class="stats">
+          <div class="stat"><strong>7</strong><small>HTTP methods</small></div>
+          <div class="stat"><strong>TOML</strong><small>Reusable collections</small></div>
+          <div class="stat"><strong>SQLite</strong><small>Local request history</small></div>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="termbar"><i class="traffic"></i><i class="traffic"></i><i class="traffic"></i><span class="termname">rhttp — terminal</span></div>
+        <div class="termcontent">
+          <div><span class="prompt">❯</span> <span class="cmd">rhttp request get https://api.example.com/users</span></div>
+          <div class="comment"># A clean request. A readable response.</div>
+          <div class="response">
+            <div><span class="ok">● 200 OK</span> <span class="comment">· 124 ms · application/json</span></div>
+            <div>{</div><div>&nbsp;&nbsp;<span class="purple">"users"</span>: [</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="purple">"id"</span>: <span class="y">1</span>, <span class="purple">"name"</span>: <span class="g">"Ada"</span> },</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="purple">"id"</span>: <span class="y">2</span>, <span class="purple">"name"</span>: <span class="g">"Linus"</span> }</div>
+            <div>&nbsp;&nbsp;]</div><div>}</div>
+          </div>
+          <div><span class="prompt">❯</span> <span class="cmd">rhttp run collections/smoke-test.toml</span></div>
+          <div><span class="ok">✓</span> Fetch users <span class="comment">— status: 200</span></div>
+          <div><span class="ok">✓</span> Validate payload <span class="comment">— 2 assertions passed</span></div>
+          <div><span class="ok">✓</span> Health check <span class="comment">— status: 200</span></div>
+          <div class="comment">All collection checks passed.</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="sectionhead"><div class="kicker">WHAT'S INSIDE</div><h2>Everything you need for a sharper API workflow.</h2><p>Keep the everyday HTTP loop fast, repeatable, and easy to inspect — right where you already work.</p></div>
+        <div class="features">
+          <article class="feature"><div class="ico">⇄</div><h3>HTTP, your way</h3><p>Send GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS requests with headers, query parameters, and JSON bodies.</p></article>
+          <article class="feature"><div class="ico">⌘</div><h3>Reusable collections</h3><p>Define ordered API workflows in TOML and run them again whenever you need a smoke test.</p></article>
+          <article class="feature"><div class="ico">✓</div><h3>Response assertions</h3><p>Validate status codes, body text, JSON values, and simple JSON paths.</p></article>
+          <article class="feature"><div class="ico">◷</div><h3>Local request history</h3><p>Keep request metadata in SQLite and inspect recent runs from your terminal.</p></article>
+          <article class="feature"><div class="ico">▤</div><h3>Readable reports</h3><p>Generate HTML and JSON response snapshots, then compare saved responses.</p></article>
+          <article class="feature"><div class="ico">⤢</div><h3>Fits your toolchain</h3><p>Use profiles, environment variables, shell completions, and supported Postman conversion.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="wrap showcase">
+        <div><div class="kicker">DEFINED IN TOML</div><h2 style="font-size:36px;line-height:1.15;letter-spacing:-1.5px">Describe it once.<br>Run it on demand.</h2><p>Group requests and checks into a portable collection. Keep repeatable API verification close to your codebase and easy to review.</p><a class="btn" href="https://github.com/itshsvm/rhttp/tree/main/collections" target="_blank" rel="noreferrer">Browse example collections ↗</a></div>
+        <pre class="code"><span class="c"># collections/smoke-test.toml</span>
+name = <span class="g">"API smoke tests"</span>
+
+[[requests]]
+name = <span class="g">"Fetch a todo"</span>
+method = <span class="y">"GET"</span>
+url = <span class="g">"https://jsonplaceholder.typicode.com/todos/1"</span>
+
+[[requests.tests]]
+type = <span class="y">"status"</span>
+expected = <span class="p">200</span>
+
+[[requests.tests]]
+type = <span class="y">"body_contains"</span>
+expected = <span class="g">"title"</span></pre>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="wrap">
+        <div class="sectionhead"><div class="kicker">UP AND RUNNING</div><h2>Three steps. One terminal.</h2><p>Build rhttp from source with your Rust toolchain.</p></div>
+        <div class="steps">
+          <article class="step"><div class="num">01 / CLONE</div><h3>Get the project</h3><p>Clone the repository and move into the project directory.</p><pre class="code">git clone https://github.com/itshsvm/rhttp.git
+cd rhttp</pre></article>
+          <article class="step"><div class="num">02 / BUILD</div><h3>Build for release</h3><p>Compile an optimized executable with Cargo.</p><pre class="code">cargo build --release</pre></article>
+          <article class="step"><div class="num">03 / SEND</div><h3>Make your first request</h3><p>Run rhttp and start exploring an endpoint.</p><pre class="code">cargo run -- request get \
+  https://httpbin.org/get</pre></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="cta"><div><h2>Ready to make your terminal work harder?</h2><p>Explore the code, try the examples, or help shape what comes next.</p></div><a class="btn primary" href="https://github.com/itshsvm/rhttp" target="_blank" rel="noreferrer">View rhttp on GitHub ↗</a></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><div><b>› rhttp_</b><div>HTTP workflows, straight from your terminal.</div></div><div>Open source · MIT License · <a href="https://github.com/itshsvm/rhttp" target="_blank" rel="noreferrer">GitHub ↗</a></div></footer>
+</body>
+</html>
